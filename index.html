@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeVerse // Learn Programming</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base Reset & Variables */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-white: #ffffff; /* Main background color */
+            --bg-pink: #ffe0e6; /* Base baby pink for gradient and cards */
+            --card-bg: rgba(255, 255, 255, 0.9); /* Card background (more opaque white) */
+            --text-primary: #333333; /* Dark gray for main text readability */
+            --text-secondary: #777777; /* Medium gray for secondary text */
+            --accent-pink: #ff99aa; /* Darker baby pink for accent elements */
+            --tag-bg: rgba(255, 153, 170, 0.15); /* Light pink for tags */
+            --gradient: linear-gradient(135deg, var(--bg-white) 0%, #fff0f3 50%, var(--bg-pink) 100%);
+            --header-bg: rgba(255, 255, 255, 0.8); /* Semi-transparent white for header */
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: var(--gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            scroll-behavior: smooth;
+        }
+
+        /* Subtler Starry Effect on Light Background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                radial-gradient(#ff99aa, rgba(255, 153, 170, 0.2) 1px, transparent 20px),
+                radial-gradient(#ffccd6, rgba(255, 204, 214, 0.1) 0.5px, transparent 15px);
+            background-size: 300px 300px, 200px 200px;
+            background-position: 0 0, 50px 70px;
+            opacity: 0.6;
+        }
+
+        /* Navigation Bar */
+        nav {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 20px;
+            background-color: var(--header-bg);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(255, 153, 170, 0.1);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent-pink);
+            text-shadow: 1px 1px 2px rgba(255, 153, 170, 0.2);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 1.05rem;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-pink);
+            text-shadow: 1px 1px 2px rgba(255, 153, 170, 0.1);
+        }
+
+        /* Main Container */
+        .wrapper {
+            max-width: 1000px;
+            width: 95%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        /* Hero Header Section */
+        .hero {
+            background: var(--card-bg);
+            border: 2px solid rgba(255, 153, 170, 0.1);
+            border-radius: 24px;
+            padding: 50px 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 15px rgba(255, 153, 170, 0.1);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(255, 153, 170, 0.1);
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.25rem;
+            max-width: 750px;
+            margin: 0 auto 25px auto;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: var(--accent-pink);
+            font-weight: 600;
+        }
+
+        /* Section Headings */
+        .section-title {
+            font-size: 2rem;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(255, 153, 170, 0.1);
+        }
+
+        /* Learning Tracks Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 2px solid rgba(255, 153, 170, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 10px rgba(255, 153, 170, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-pink);
+            box-shadow: 0 6px 15px rgba(255, 153, 170, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .icon {
+            font-size: 2.3rem;
+            filter: drop-shadow(1px 1px 2px rgba(255, 153, 170, 0.3));
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            color: var(--accent-pink);
+            text-shadow: 1px 1px 2px rgba(255, 153, 170, 0.1);
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        /* Why it Matters Section */
+        .importance-box {
+            background: var(--card-bg);
+            border: 2px solid rgba(255, 153, 170, 0.1);
+            border-radius: 20px;
+            padding: 35px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 10px rgba(255, 153, 170, 0.1);
+        }
+
+        .importance-box h2 {
+            color: var(--accent-pink);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            text-shadow: 1px 1px 2px rgba(255, 153, 170, 0.1);
+        }
+
+        .importance-box ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .importance-box li {
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
+        .importance-box li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: var(--accent-pink);
+        }
+
+        .importance-box strong {
+            color: var(--text-primary);
+        }
+
+        /* Resource Links / Usability List */
+        .resources-box {
+            background: var(--card-bg);
+            border: 2px solid rgba(255, 153, 170, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 10px rgba(255, 153, 170, 0.1);
+        }
+
+        .resource-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .resource-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 153, 170, 0.1);
+        }
+
+        @media (max-width: 600px) {
+            .resource-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .resource-item .btn {
+                width: 100%;
+            }
+        }
+
+        .resource-info h4 {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .resource-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .inline-tag {
+            background: var(--tag-bg);
+            color: var(--accent-pink);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            margin-left: 8px;
+        }
+
+        /* Action Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 153, 170, 0.1);
+            color: var(--accent-pink);
+            border: 1px solid var(--accent-pink);
+            padding: 12px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.3s, transform 0.2s, box-shadow 0.3s, color 0.3s;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--accent-pink);
+            color: var(--bg-white);
+            box-shadow: 0 4px 10px rgba(255, 153, 170, 0.3);
+            transform: scale(1.02);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            opacity: 0.7;
+            margin-top: auto;
+            border-top: 1px solid rgba(255, 153, 170, 0.1);
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">✧ CodeVerse</a>
+        <div class="nav-links">
+            <a href="#importance">Why Code?</a>
+            <a href="#tracks">Tracks</a>
+            <a href="#resources">Tools</a>
+        </div>
+    </nav>
+
+    <div class="wrapper">
+        
+        <header class="hero">
+            <h1>The ultimate source code. ✨</h1>
+            <p>Programming is more than a skill; it’s a superpower. Code builds the apps, games, and systems of our world. Master the code, shape the future</p>
+            <a href="#tracks" class="btn">Explore Learning Tracks ↓</a>
+        </header>
+
+        <section id="importance" class="importance-box">
+            <h2>Why Programming Matters More Than Ever for Teens ? </h2>
+            <p>Our tech-driven reality is accelerating by the day. Knowing the logic behind software hands you a competitive edge, no matter which industry you enter down the road.</p>
+            <ul>
+                <li><strong>Complete Creative Control:</strong>Coding means you stop just scrolling through applications and start designing them. You hold the power to build whatever you envision. </li>
+                <li><strong>Sharper Mental Wiring:</strong> Writing code reshapes how you think, turning massive roadblocks into clean, step-by-step solutions.</li>
+                <li><strong>Future-Proof Skillsets:</strong>Innovation runs the global economy. Learning the language of tech today guarantees you a front-row seat to tomorrow's biggest opportunities. </li>
+            </ul>
+        </section>
+
+        <section id="tracks">
+            <h2 class="section-title">Choose Your Programming Path</h2>
+            <div class="grid">
+                
+                <div class="card">
+                    <div>
+                        <div class="card-header">
+                            <span class="icon">💻</span>
+                            <h3>Web Development</h3>
+                        </div>
+                        <p>Learn HTML, CSS, and JavaScript. This track teaches you exactly how to build and style interactive, beautiful websites from scratch.</p>
+                    </div>
+                    <a href="https://www.freecodecamp.org/learn/2022/responsive-web-design/" target="_blank" class="btn">Start Web Dev ↗</a>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="card-header">
+                            <span class="icon">🐍</span>
+                            <h3>Python Core</h3>
+                        </div>
+                        <p>Perfect for absolute beginners. Python uses clear, simple logic and is the primary language behind modern AI, automation, and data systems.</p>
+                    </div>
+                    <a href="https://www.sololearn.com/en/learn/courses/python-introduction" target="_blank" class="btn">Start Python ↗</a>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="card-header">
+                            <span class="icon">🎮</span>
+                            <h3>Game Logic</h3>
+                        </div>
+                        <p>Turn gameplay into game creation. Master fundamental programming structures by scripting logic inside engines like Unity, Godot, or Roblox.</p>
+                    </div>
+                    <a href="https://www.codecademy.com/learn/learn-game-development-with-phaser" target="_blank" class="btn">Start Game Dev ↗</a>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="resources" class="resources-box">
+            <h2 class="section-title" style="text-align: left; margin-bottom: 15px;">✧ Free Learning Environments</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 25px; line-height: 1.5;">You don't need expensive software or formal classes to master code. These highly popular, free learning hubs are built to make coding fun and accessible:</p>
+            
+            <div class="resource-list">
+                
+                <div class="resource-item">
+                    <div class="resource-info">
+                        <h4>FreeCodeCamp <span class="inline-tag">Highly Recommended</span></h4>
+                        <p>Interactive web assignments with entirely free, industry-recognized paths.</p>
+                    </div>
+                    <a href="https://www.freecodecamp.org/" target="_blank" class="btn btn-sm">Visit Site</a>
+                </div>
+
+                <div class="resource-item">
+                    <div class="resource-info">
+                        <h4>Scratch <span class="inline-tag">For Absolute Starters</span></h4>
+                        <p>Block-based programming developed by MIT to master coding logic visually before typing syntax.</p>
+                    </div>
+                    <a href="https://scratch.mit.edu/" target="_blank" class="btn btn-sm">Visit Site</a>
+                </div>
+
+                <div class="resource-item">
+                    <div class="resource-info">
+                        <h4>Replit <span class="inline-tag">Cloud Coding Space</span></h4>
+                        <p>An in-browser text editor where you can write, practice, and host code without installing anything locally.</p>
+                    </div>
+                    <a href="https://replit.com/" target="_blank" class="btn btn-sm">Visit Site</a>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Empowering the next generation of digital creators. ✧ Structured in VS Code</p>
+    </footer>
+    <script>
+    document.querySelectorAll('.btn').forEach(button => {
+        button.addEventListener('click', (e) => {
+            for(let i = 0; i < 8; i++) {
+                const sparkle = document.createElement('span');
+                sparkle.innerText = ['✨', '✧', '🌸', '💻'][Math.floor(Math.random() * 4)];
+                sparkle.style.position = 'fixed';
+                sparkle.style.left = e.clientX + 'px';
+                sparkle.style.top = e.clientY + 'px';
+                sparkle.style.pointerEvents = 'none';
+                sparkle.style.transition = 'all 0.6s ease-out';
+                sparkle.style.transform = `translate(${(Math.random() - 0.5) * 100}px, ${(Math.random() - 0.5) * 100}px) scale(${Math.random() + 0.5})`;
+                sparkle.style.opacity = '1';
+                document.body.appendChild(sparkle);
+                setTimeout(() => { sparkle.style.opacity = '0'; setTimeout(() => sparkle.remove(), 600); }, 50);
+            }
+        });
+    });
+</script>
+<div style="text-align: center; padding: 10px; background: rgba(255, 255, 255, 0.4); border-bottom: 1px solid rgba(255, 153, 170, 0.1); font-size: 0.9rem; color: var(--text-secondary);">
+    ✨ <span id="quote-box">"The best way to predict the future is to invent it."</span>
+</div>
+<script>
+    const quotes = [
+        '"The best way to predict the future is to invent it." – Alan Kay',
+        '"First, solve the problem. Then, write the code." – John Johnson',
+        '"Make it work, make it right, make it fast." – Kent Beck',
+        '"Code is like humor. When you have to explain it, it’s bad." – Cory House'
+    ];
+    document.getElementById('quote-box').innerText = quotes[Math.floor(Math.random() * quotes.length)];
+</script>
+<button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    color: var(--accent-pink);
+    border: 2px solid rgba(255, 153, 170, 0.3);
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255, 153, 170, 0.2);
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+" onmouseover="this.style.transform='scale(1.1)'; this.style.borderColor='var(--accent-pink)'" 
+  onmouseout="this.style.transform='scale(1)'; this.style.borderColor='rgba(255, 153, 170, 0.3)'">
+    ↑
+</button>
+<section id="quiz-container" class="importance-box" style="margin-bottom: 40px; text-align: center;">
+    <h2>✨ Find Your Coding Destiny</h2>
+    <p style="margin-bottom: 20px; color: var(--text-secondary);">Not sure where to start? Answer this one question to find your perfect track!</p>
+    
+    <div id="quiz-content">
+        <p style="font-size: 1.2rem; font-weight: 600; margin-bottom: 20px; color: var(--text-primary);">What sounds the most fun to build?</p>
+        <div style="display: flex; flex-direction: column; gap: 12px; max-width: 400px; margin: 0 auto;">
+            <button class="btn" onclick="showQuizResult('web')">🎨 A beautiful website or portfolio</button>
+            <button class="btn" onclick="showQuizResult('python')">🤖 An AI chatbot or smart automation script</button>
+            <button class="btn" onclick="showQuizResult('game')">🎮 A 3D game with custom physics</button>
+        </div>
+    </div>
+
+    <div id="quiz-result" style="display: none; padding: 20px; border-radius: 12px; background: rgba(255, 255, 255, 0.5); border: 1px solid rgba(255, 153, 170, 0.2); max-width: 500px; margin: 20px auto 0 auto;">
+        <h3 id="result-title" style="color: var(--accent-pink); margin-bottom: 10px;"></h3>
+        <p id="result-text" style="color: var(--text-secondary); margin-bottom: 15px;"></p>
+        <button class="btn btn-sm" onclick="resetQuiz()">Try Again ↺</button>
+    </div>
+</section>
+
+<script>
+    function showQuizResult(choice) {
+        const title = document.getElementById('result-title');
+        const text = document.getElementById('result-text');
+        
+        if (choice === 'web') {
+            title.innerHTML = "💻 You're a Web Developer!";
+            text.innerHTML = "You love visual design and making things interactive. Check out the <strong>Web Development</strong> track below!";
+        } else if (choice === 'python') {
+            title.innerHTML = "🐍 You're a Python Engineer!";
+            text.innerHTML = "You like smart logic, clean code, and building systems behind modern AI. Check out the <strong>Python Core</strong> track below!";
+        } else if (choice === 'game') {
+            title.innerHTML = "🕹️ You're a Game Designer!";
+            text.innerHTML = "You want to bring worlds to life and script dynamic logic. Check out the <strong>Game Logic</strong> track below!";
+        }
+        
+        document.getElementById('quiz-content').style.display = 'none';
+        document.getElementById('quiz-result').style.display = 'block';
+    }
+
+    function resetQuiz() {
+        document.getElementById('quiz-content').style.display = 'block';
+        document.getElementById('quiz-result').style.display = 'none';
+    }
+</script>
+</body>
+</html>
